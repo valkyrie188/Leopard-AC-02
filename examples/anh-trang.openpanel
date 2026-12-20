@@ -1,0 +1,70 @@
+{
+  "format": "OpenPanel",
+  "version": 1,
+  "layout": {
+    "name": "Ánh trăng",
+    "style": "planet",
+    "accent": "#d2a8ff",
+    "base": "#130e27",
+    "items": [
+      {
+        "type": "text",
+        "x": 211,
+        "y": 92,
+        "size": 86,
+        "style": "bar",
+        "text": "M O O N   /   0 1",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "time",
+        "x": 213,
+        "y": 209,
+        "size": 116,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "date",
+        "x": 213,
+        "y": 313,
+        "size": 103,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "cputemp",
+        "x": 652,
+        "y": 399,
+        "size": 82,
+        "style": "value",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "temp",
+        "x": 846,
+        "y": 399,
+        "size": 74,
+        "style": "value",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      }
+    ],
+    "fit": "cover",
+    "shade": 0,
+    "media": ""
+  }
+}

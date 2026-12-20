@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leopard AC-02</title><link rel="stylesheet" href="studio.css"></head>
+<body>
+<header><div class="logo"><i></i><i></i></div><h1>Leopard <span>AC-02</span></h1><div class="divider"></div>
+<div class="state"><b id="led"></b><span id="state">Xem trước</span></div>
+<div class="grow"></div>
+<button id="tray" class="icon" title="Thu xuống khay hệ thống" data-i="tray"></button>
+<button id="save" data-i="save">Lưu mẫu</button>
+<button id="live" class="primary" data-i="play">Phát lên màn hình</button>
+</header>
+<main>
+<section class="work">
+<div class="bar"><select id="sourceMode" aria-label="Nguồn hình">
+<option value="dashboard">Bố cục cảm biến</option>
+<option value="extend">Màn hình mở rộng</option>
+<option value="mirror">Phản chiếu màn hình</option>
+<option value="window">Cửa sổ ứng dụng</option>
+</select><small>960 × 480</small><div class="grow"></div>
+<button class="icon" title="Hoàn tác (Ctrl+Z)" id="undo" data-i="undo"></button>
+<button class="icon" title="Làm lại (Ctrl+Y)" id="redo" data-i="redo"></button>
+<button class="icon" title="Xuất ảnh PNG" id="png" data-i="download"></button>
+</div>
+<div class="stage"><div class="frame"><canvas width="960" height="480" id="screen"></canvas><canvas width="960" height="480" id="overlay"></canvas>
+<div id="projectionView" hidden><img id="projectionImage" alt="Xem trước nguồn phát" hidden>
+<div id="projectionInfo"><div data-i="screen"></div><h2 id="projectionTitle"></h2><p id="projectionNote"></p></div></div></div></div>
+<div class="note"><span id="hint">Kéo để đặt vị trí • Dùng phím mũi tên để tinh chỉnh</span><span id="counter"></span></div>
+<div id="projectControls" hidden>
+<div class="bar"><h3 id="sourceLabel"></h3><div class="grow"></div><button id="backToLayout" class="sub" data-i="layers">Về bố cục</button></div>
+<div class="bar" id="windowChoice" hidden><select id="targetWindow" aria-label="Chọn cửa sổ"></select><button id="refreshWindows" class="icon" data-i="reset" title="Tải lại danh sách"></button></div>
+<div class="bar"><button id="startProjection" class="primary" data-i="play">Bắt đầu</button><p id="sourceHelp"></p></div>
+</div>
+<div class="library">
+<div class="bar"><button class="tab active" id="presets">Mẫu có sẵn</button><button class="tab" id="mine">Đã lưu</button><div class="grow"></div><button id="galleryOpen" class="sub" data-i="layers">Thư viện</button><button class="sub" id="importNow" data-i="plus">Nhập mẫu</button><button class="sub" id="exportNow" data-i="download">Xuất mẫu</button><button id="reset" class="sub" data-i="reset">Đặt lại</button></div>
+<div id="cards"></div></div>
+</section>
+<aside><nav><button class="tab active" data-tab="layers" data-i="layers">Bố cục</button><button class="tab" data-tab="bg" data-i="image">Nền</button><button class="tab" data-tab="device" data-i="screen">Thiết bị</button></nav>
+<div class="panel" id="layers">
+<div class="bar"><h3>Thành phần</h3><div class="grow"></div><button class="sub" id="add" data-i="plus">Thêm</button></div>
+<button id="storage" data-i="disk">Ổ đĩa / Thanh cuộn <output id="driveCount"></output></button>
+<button id="cpuQuick" data-i="temp" title="Thêm hoặc chọn nhiệt độ CPU">Nhiệt độ CPU <output id="quickValue">—</output></button>
+<div id="list"></div><div id="edit"></div>
+</div>
+<div class="panel" id="bg" hidden>
+<h3>Nền màn hình</h3><div id="backdrop"></div>
+<button id="upload" data-i="image">Chọn ảnh hoặc video</button>
+<input type="file" id="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm" hidden>
+<p id="filename">JPG, PNG, GIF, WebP, MP4 hoặc WebM</p>
+<label>Kiểu nền<select id="style"><option value="wave">Sóng ánh sáng</option><option value="sun">Hoàng hôn</option><option value="grid">Lưới kỹ thuật</option><option value="plain">Màu trơn</option><option value="media">Ảnh hoặc video riêng</option></select></label>
+<label>Màu nền<input type="color" id="base"></label>
+<label>Màu nhấn<input type="color" id="accent"></label>
+<label>Độ tối <output id="shadeOut"></output></label><input type="range" id="shade" min="0" max="100">
+<label>Cách hiển thị<select id="fit"><option value="cover">Lấp đầy</option><option value="contain">Vừa khung</option><option value="stretch">Kéo giãn</option></select></label>
+</div>
+<div class="panel" id="device" hidden>
+<h3>Màn hình USB</h3><p>5,5 inch · 960 × 480 · TXW818 · FW 2.7</p>
+<div class="info" id="usb"></div>
+<div id="projectionOptions" hidden>
+<label id="scaleRow">Khung hình<select id="displayFit"><option value="full">Phủ kín, không cắt</option><option value="fit">Giữ đúng tỷ lệ</option></select></label>
+<p id="scaleNote"></p>
+<label class="toggle">Giảm rung khi chia sẻ<input type="checkbox" id="steady" role="switch"></label>
+<p id="steadyNote"></p>
+</div>
+<label>Độ sáng <output id="lightOut"></output></label><input type="range" id="light" min="5" max="100">
+<label>Xoay khi phát<select id="flip"><option value="180">180°</option><option value="0">0°</option></select></label>
+<label>Tốc độ gửi<select id="fps"><option value="2">2 FPS</option><option value="5">5 FPS</option><option value="10">10 FPS</option><option value="15">15 FPS</option><option value="20">20 FPS</option><option value="24">24 FPS</option><option value="30">30 FPS</option></select></label>
+<p id="speedNote">FPS USB đo số khung hình mới gửi mỗi giây. Hình nhiều chi tiết có thể làm giảm tốc độ.</p>
+<hr><h3>Khởi động</h3>
+<label class="toggle">Khởi động cùng Windows<input id="login" type="checkbox" role="switch" disabled></label>
+<p id="loginNote">Tự phát bố cục gần nhất và thu xuống khay hệ thống sau khi đăng nhập.</p>
+<label class="toggle" id="sensorOption" hidden>Bật cảm biến CPU khi đăng nhập<input id="loginSensor" type="checkbox" role="switch"></label>
+<p id="uacNote" hidden>Khi bố cục có nhiệt độ hoặc xung CPU, Windows sẽ hỏi quyền quản trị cho bộ đọc.</p>
+<hr><h3>Cảm biến</h3><div id="stats"></div>
+<p id="temperatureState">Đang kiểm tra cảm biến…</p>
+<button id="sensor">Bật cảm biến CPU</button><p>Leopard AC-02 dùng LibreHardwareMonitor và cần trình điều khiển PawnIO có chữ ký. Windows chỉ hỏi quyền quản trị khi bật bộ đọc CPU.</p>
+<button id="hide" data-i="tray">Chạy ở khay hệ thống</button>
+</div></aside>
+</main>
+<input type="file" id="templateFile" accept=".openpanel,.json" multiple hidden>
+<dialog id="gallery">
+<div class="bar"><h2>Thư viện mẫu</h2><small id="found"></small><div class="grow"></div>
+<button class="icon" id="galleryClose" data-i="close" title="Đóng"></button></div>
+<div class="bar"><input type="search" id="search" placeholder="Tìm mẫu theo tên…" aria-label="Tìm mẫu">
+<select id="scope" aria-label="Nhóm mẫu"><option value="all">Tất cả</option><option value="stock">Có sẵn</option><option value="saved">Đã lưu</option></select>
+<button id="importGallery" data-i="download">Nhập mẫu</button><button class="primary" id="blank" data-i="plus">Mẫu trống</button></div>
+<div id="collection"></div>
+</dialog>
+<dialog id="dialog"><form method="dialog"><div class="bar"><h2 id="title"></h2><div class="grow"></div><button type="button" class="icon" id="cancel" data-i="close"></button></div>
+<div id="content"></div><button class="primary" id="ok" value="ok">Lưu</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="render.js"></script><script src="themes.js"></script><script src="studio.js"></script><script src="projection.js"></script><script src="library.js"></script>
+</body></html>

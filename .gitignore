@@ -1,0 +1,17 @@
+/.cache/
+/dist/
+/release/
+/tests/app/
+/tests/*.json
+/tests/*.png
+/tests/test-error.txt
+*.dll
+*.exe
+*.pdb
+*.log
+*.lnk
+*.zip
+.vs/
+*.user
+/tests/export-test.openpanel
+__pycache__/

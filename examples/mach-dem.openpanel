@@ -1,0 +1,95 @@
+{
+  "format": "OpenPanel",
+  "version": 1,
+  "layout": {
+    "name": "Mạch đêm",
+    "style": "wave",
+    "accent": "#70fbd7",
+    "base": "#061523",
+    "items": [
+      {
+        "type": "time",
+        "x": 214,
+        "y": 142,
+        "size": 112,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "date",
+        "x": 214,
+        "y": 244,
+        "size": 103,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "cputemp",
+        "x": 534,
+        "y": 171,
+        "size": 88,
+        "style": "ring",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "temp",
+        "x": 802,
+        "y": 171,
+        "size": 88,
+        "style": "ring",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "disk",
+        "x": 248,
+        "y": 395,
+        "size": 97,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift",
+        "drive": "C:",
+        "unit": "auto",
+        "mode": "free"
+      },
+      {
+        "type": "cpu",
+        "x": 598,
+        "y": 395,
+        "size": 80,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "gpu",
+        "x": 827,
+        "y": 395,
+        "size": 80,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      }
+    ],
+    "fit": "cover",
+    "shade": 0,
+    "media": ""
+  }
+}

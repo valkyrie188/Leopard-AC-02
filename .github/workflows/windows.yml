@@ -1,0 +1,30 @@
+name: Windows build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build Windows installer and compare installed files with portable ZIP
+        shell: pwsh
+        run: .\installer\build.ps1 -TestInstall
+      - name: Verify USB packets without hardware
+        shell: pwsh
+        run: |
+          & "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /out:tests\PanelTest.exe /r:System.Web.Extensions.dll src\Panel.cs tests\PanelTest.cs
+          if ($LASTEXITCODE) { throw 'Compile failed' }
+          .\tests\PanelTest.exe
+          if ($LASTEXITCODE) { throw 'Protocol tests failed' }
+      - name: Windows downloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: Leopard-AC-02-Windows-x64
+          path: |
+            release/Leopard-AC-02-Setup-x64.exe
+            release/Leopard-AC-02-Portable-x64.zip
+            release/SHA256SUMS.txt
+          if-no-files-found: error

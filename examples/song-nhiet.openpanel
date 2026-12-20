@@ -1,0 +1,81 @@
+{
+  "format": "OpenPanel",
+  "version": 1,
+  "layout": {
+    "name": "Sóng nhiệt",
+    "style": "sun",
+    "accent": "#ffbe5d",
+    "base": "#260f1e",
+    "items": [
+      {
+        "type": "text",
+        "x": 480,
+        "y": 62,
+        "size": 94,
+        "style": "bar",
+        "text": "T H E R M A L",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "cputemp",
+        "x": 172,
+        "y": 237,
+        "size": 102,
+        "style": "ring",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "temp",
+        "x": 788,
+        "y": 237,
+        "size": 102,
+        "style": "ring",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "time",
+        "x": 480,
+        "y": 208,
+        "size": 89,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "watts",
+        "x": 480,
+        "y": 292,
+        "size": 92,
+        "style": "value",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      },
+      {
+        "type": "ram",
+        "x": 480,
+        "y": 410,
+        "size": 105,
+        "style": "bar",
+        "text": "",
+        "show": true,
+        "color": "",
+        "font": "Bahnschrift"
+      }
+    ],
+    "fit": "cover",
+    "shade": 0,
+    "media": ""
+  }
+}
